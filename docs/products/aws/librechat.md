@@ -1,4 +1,4 @@
-LibreChat is an open-source AI chat platform that provides users with a versatile interface for engaging with various AI models. It is enhanced with MeiliSearch for efficient data retrieval and Ollama for advanced conversational capabilities. Additionally, it incorporates robust security features to ensure a safe and secure user experience. [AWS Marketplace: Librechat AI]()
+LibreChat is an open-source AI chat platform that provides users with a versatile interface for engaging with various AI models. It is enhanced with MeiliSearch for efficient data retrieval and Ollama for advanced conversational capabilities. Additionally, it incorporates robust security features to ensure a safe and secure user experience. [AWS Marketplace: Librechat AI](https://aws.amazon.com/marketplace/pp/prodview-5cnaldpehv6ru?sr=0-6&ref_=ucaf&applicationId=AWSMPContessa)
 
 Note:
 -----
