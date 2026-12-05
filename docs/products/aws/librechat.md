@@ -25,16 +25,16 @@ Access The Server:
 
 Manage Librechat:
 -----------------
-* Manage librechat , Meilisearch , and Ollama:
+* Manage librechat , Meilisearch , Mongod and Ollama:
 ```
-# pm2-root manages librechat
-sudo systemctl status pm2-root meilisearch ollama
+# Check the status
+sudo systemctl status librechat mongod meilisearch nginx ollama
 # By default ollama is not running, since it requires a GPU to run efficiently.
 # Ollama can be up and running with a simple command. 
 sudo systemctl start ollama
 sudo systemctl enable ollama
 sudo systemctl status ollama
-# These same commands can be applied to pm2-root & meilisearch.
+# These same commands can be applied to librechat , Meilisearch , and Mongod
 ```
 
 Librechat configuration update:
@@ -67,26 +67,47 @@ vim librechat.yaml
       forcePrompt: false
       modelDisplayLabel: "Ollama"
 
-# This will stop pm2-root , which manages librechat and save the configuration changes. 
-bash /opt/.librechat.yaml
-# Wait a few minutes after the script finishes, you should see the changes in .env or librechat.yaml take effect. 
+sudo systemctl reload librechat.service
+
+# Update additonal Librechat configuration changes. 
+sudo su
+cd /root/LibreChat/
+vim .librechat.yaml
+vim .env
+systemctl reload librechat.service
+```
+
+Troubleshooting:
+----------------
+```
+# Check which services are running:
+sudo systemctl status librechat mongod meilisearch nginx ollama
+# Check the logs:
+sudo journalctl -u librechat -u mongod -u meilisearch -u nginx -u ollama -n 50 --no-pager
 ```
 
 Security Features:
 ------------------
-* Auditd - https://decyphertek.readthedocs.io/en/latest/technotes/Auditd/
-* OSSEC HIDS - https://decyphertek.readthedocs.io/en/latest/technotes/OSSEC/
-* UFW - https://decyphertek.readthedocs.io/en/latest/technotes/UFW/
-* Rsyslog - https://www.rsyslog.com/doc/index.html
-* Automated Updates - Crontab runs at reboot and at 3am every morning.
+* [Auditd](https://decyphertek.readthedocs.io/en/latest/technotes/Auditd/)
+* [OSSEC HIDS](https://decyphertek.readthedocs.io/en/latest/technotes/OSSEC/)
+* [UFW](https://decyphertek.readthedocs.io/en/latest/technotes/UFW/)
+* [Rsyslog](https://www.rsyslog.com/doc/index.html)
+* [Encrypted DNS](https://quad9.net/)
+* Automated Updates - Runs via crontab ( Will need to manually reboot periodically. )
 * Security Reports:
 ```
-# Daily Security report
+# Daily Security report: Runs via crontab
 sudo cat /var/log/decyphertek/security_report*
 ```
 
+Changelog:
+---------
+* After 12/05/26: pm2-root.service changed to librechat.service .
+* After 12/05/26: Ubuntu 24.04 LTS updated to Ubuntu 26.04. LTS .
+* After 12/05/26: Ubuntu 26.04 LTS not supports Secure DNS via quad9 .
+
 References:
 -----------
-* https://www.librechat.ai/
-* https://ollama.com/library
-* https://www.meilisearch.com/
+* [LibreChat Docs](https://www.librechat.ai/)
+* [Ollama Library](https://ollama.com/library)
+* [Meilisearch Docs](https://www.meilisearch.com/docs/getting_started/overview)

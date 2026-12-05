@@ -90,33 +90,28 @@ sudo systemctl reboot
 sudo systemctl status
 ```
 
-Portainer - Manage Docker: ( Before 4/16/26 )
----------------------------
-* How to access Portainer to manage your containers:
-```
-https://ip-of-server:9443
-```
-* Follow the instructions to create a new admin account. 
-* Caution - Portainer can timeout if you don't create an account fast enough
-* If this happens you need to restart the container, ssh into the server, then run.
-```
-docker restart portainer
-```
-* Once logged into portainer, click get started and select local. You can manage docker from here. 
+Security Features:
+------------------
+* [SE Linux](https://docs.fedoraproject.org/en-US/fedora-coreos/selinux/)
+* [FirewallD](https://docs.fedoraproject.org/en-US/quick-docs/firewalld/#_managing_firewalld)
+* [Auditd](https://docs.fedoraproject.org/en-US/fedora-coreos/audit/)
+* [Encrypted DNS](https://quad9.net/)
+* Automated Updates: ( Still requires a manual reboot )
 
-Manage Flatcar Linux: ( Before 4/16/26 )
---------------------
-* Optional: Manually update Flatcar. Updates will happen automatically. 
-* If you want to manually check for updates run this command: 
+Changelog:
+---------
+* After 4/16/26: Flatcar , Docker  & Portainer removed - Current images use FCOS , Podman & no longer include portainer.
+* After 12/05/26: Quad9 Encrypted DNS was added. 
+* Old images only: 
 ```
-sudo update_engine_client -update
+# Access Portainer:
+https://ip-of-server:9443 
+# If it times out before you create the admin account:
+docker restart portainer
 ```
 
 References:
 -----------
-* https://www.misp-project.org/
-* https://docs.podman.io/en/latest/
-* https://docs.fedoraproject.org/en-US/fedora-coreos/
-* https://docs.docker.com/
-* https://docs.portainer.io/
-* https://www.flatcar.org/docs/latest
+* [MISP Project](https://www.misp-project.org/)
+* [Podman Docs](https://docs.podman.io/en/latest/)
+* [Fedora CoreOS Docs](https://docs.fedoraproject.org/en-US/fedora-coreos/)
