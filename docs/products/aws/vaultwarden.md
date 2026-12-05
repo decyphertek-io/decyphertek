@@ -67,41 +67,33 @@ sudo systemctl reboot
 sudo systemctl status
 ```
 
-Portainer - Manage Docker ( Used Before 04/14/26):
---------------------------
-* This has been replaced in newer releases, due to the community version limiting functions. 
-* How to access Portainer to manage your containers > https://ip-of-server:9443
-* Follow the instructions to create a new admin account. 
-* Caution - Portainer can timeout if you don't create an account fast enough
-* If this happens you need to restart the container, ssh into the server, then run. 
-```
-docker restart portainer
-```
-* Once logged into portainer, click get started and select local. You can manage docker from here. 
+Security Features:
+------------------
+* [SE Linux](https://docs.fedoraproject.org/en-US/fedora-coreos/selinux/)
+* [FirewallD](https://docs.fedoraproject.org/en-US/quick-docs/firewalld/#_managing_firewalld)
+* [Auditd](https://docs.fedoraproject.org/en-US/fedora-coreos/audit/)
+* [Encrypted DNS](https://quad9.net/)
+* Automated Updates: ( Still requires a manual reboot )
 
-Docker - Update Containers ( Used Before 4/14/26 ): 
----------------------------
-* Caution: Make sure to back up any data and test the update in a staging environment before running these commands on a production server.
-* ssh into the server 
+Changelog:
+---------
+* After 4/14/26: Portainer , Docker & Flatcar removed - current images use FCOS , Podman & automated updates.
+* Old images only:
 ```
+# Portainer: https://ip-of-server:9443
+# If it times out before you create the admin account , ssh in and run:
+docker restart portainer
+# Docker container updates:
 cd .docker
 /opt/bin/docker-compose down
 /opt/bin/docker-compose pull
 /opt/bin/docker-compose up -d
-```
-
-Manage Flatcar Linux ( Used Before 4/14/26 ): 
----------------------
-* Optional: Manually update Flatcar. Updates will happen automatically. 
-* If you want to manually check for updates run this command
-```
+# Flatcar manual update:
 sudo update_engine_client -update
 ```
 
 References:
 -----------
-* https://github.com/dani-garcia/vaultwarden
-* https://docs.podman.io/en/latest/
-* https://docs.fedoraproject.org/en-US/fedora-coreos/
-* https://docs.docker.com/
-* https://www.flatcar.org/docs/latest
+* [Vaultwarden](https://github.com/dani-garcia/vaultwarden)
+* [Podman Docs](https://docs.podman.io/en/latest/)
+* [Fedora CoreOS Docs](https://docs.fedoraproject.org/en-US/fedora-coreos/)
