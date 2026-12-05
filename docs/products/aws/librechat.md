@@ -88,10 +88,11 @@ sudo journalctl -u librechat -u mongod -u meilisearch -u nginx -u ollama -n 50 -
 
 Security Features:
 ------------------
-* [Auditd](https://decyphertek.readthedocs.io/en/latest/technotes/Auditd/)
-* [OSSEC HIDS](https://decyphertek.readthedocs.io/en/latest/technotes/OSSEC/)
-* [UFW](https://decyphertek.readthedocs.io/en/latest/technotes/UFW/)
+* [Auditd](https://ubuntu.com/server/docs/how-to/security/auditd/)
+* [OSSEC HIDS](https://www.ossec.net/docs/)
+* [UFW](https://ubuntu.com/server/docs/how-to/security/firewalls/)
 * [Rsyslog](https://www.rsyslog.com/doc/index.html)
+* [Nginx](https://nginx.org/en/docs/)
 * [Encrypted DNS](https://quad9.net/)
 * Automated Updates - Runs via crontab ( Will need to manually reboot periodically. )
 * Security Reports:
@@ -104,7 +105,7 @@ Changelog:
 ---------
 * After 12/05/26: pm2-root.service changed to librechat.service .
 * After 12/05/26: Ubuntu 24.04 LTS updated to Ubuntu 26.04. LTS .
-* After 12/05/26: Ubuntu 26.04 LTS not supports Secure DNS via quad9 .
+* After 12/05/26: Ubuntu 26.04 LTS now supports Secure DNS via quad9 .
 
 References:
 -----------

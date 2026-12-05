@@ -15,11 +15,9 @@ ssh adminotaur@ip-of-server
 ```
 * If using putty or mobaxterm make sure to convert .pem using puttygen.
 
-===Instructions after 4/19/26 Version 3.6.0===
-
 Hardening Changes:
 ------------------
-* Starting with version 3.6.0, this image ships hardened by default:
+* Starting with version 3.6.0 +, this image ships hardened by default:
     * The OpenSearch Security demo configuration has been fully removed.
     * The internal user database has been reduced to only the accounts required for operation
       (`adminotaur` for administration and `kibanaserver` for the Dashboards service account).
@@ -63,45 +61,6 @@ curl -k -u 'adminotaur:PASSWORD' -X POST "https://IP-OR-DOMAIN:9443/data/_doc/" 
 curl -k -u 'adminotaur:PASSWORD' "https://IP-OR-DOMAIN:9443/data/_search?pretty"
 ```
 
-===Instructions Before 4/19/26===
-
-Passwords:
-----------
-* To Get the OpenSearch admin Password , run the following command from terminal:
-```
-sudo cat /root/opensearch_admin_password.txt
-```
-
-Login:
-------
-* login to OpenSearch Dashboard:
-```
-https://IP-OF-SERVER
-Username: admin
-Password: (sudo cat /root/opensearch_admin_password.txt )
-```
-
-OpenSearch GET/POST:
---------------------
-* Example: Check Index Health, cluster check, and post to _doc using curl .
-```
-# Basic health check
-curl -k -u 'admin:PASWORD' "https://IP-OR-DOMAIN:9443/"
-# Cluster check
-curl -k -u 'admin:PASWORD' "https://IP-OR-DOMAIN:9443/_cluster/health?pretty"
-# List all indices
-curl -k -u 'admin:PASWORD' "https://IP-OR-DOMAIN:9443/_cat/indices?v"
-# Create an index for the data
-curl -k -u 'admin:PASSWORD' -X PUT "https://IP-OR-DOMAIN:9443/data"
-# Get API data and Post json to _doc
-curl -s "https://api.crossref.org/journals?query=pharmacy+health" -H "Accept: application/json" -o health.json
-curl -k -u 'admin:PASWORD'  -X POST "https://IP-OR-DOMAIN:9443/data/_doc/" -H "Content-Type: application/json" -d @health.json
-# Verify posted data was indexed
-curl -k -u 'admin:PASSWORD' "https://IP-OR-DOMAIN:9443/data/_search?pretty"
-```
-
-====================Instructions below are the same for all versions============================================
-
 Optional - Nginx:
 -----------------
 * To change your SSL certs:
@@ -128,12 +87,12 @@ sudo systemctl start opensearch opensearch-dashboards
 
 Security Features:
 ------------------
-* Rsyslog - https://www.rsyslog.com/doc/index.html
-* Ossec - https://decyphertek.readthedocs.io/en/latest/technotes/OSSEC/
-* UFW Host Firewall - https://decyphertek.readthedocs.io/en/latest/technotes/UFW/
-* Auditd Logging - https://decyphertek.readthedocs.io/en/latest/technotes/Auditd/
+* [Auditd](https://ubuntu.com/server/docs/how-to/security/auditd/)
+* [OSSEC HIDS](https://www.ossec.net/docs/)
+* [UFW](https://ubuntu.com/server/docs/how-to/security/firewalls/)
+* [Rsyslog](https://www.rsyslog.com/doc/index.html)
+* [Nginx](https://nginx.org/en/docs/)
 * Automated Updates - Update script upon first boot and daily.
-* Nginx - https://nginx.org/en/docs/
 * Daily Security Report: ( Scheduled via crontab )
 ```
 cd /var/log/decyphertek/
@@ -141,6 +100,11 @@ ls
 sudo cat security_report_DATE-HERE.log
 ```
 
+Changelog:
+---------
+* After 4/19/26: Credentials are now generated on first boot and stored in the adminotaur home directory - Username: adminotaur.
+* Old images only - Password: (sudo cat /root/opensearch_admin_password.txt ) , Username: admin , dashboard at https://IP-OF-SERVER. The curl examples work the same - just use admin instead of adminotaur.
+
 References:
 -----------
-* https://opensearch.org/docs/latest/
+* [Opensearch](https://opensearch.org/docs/latest/)
