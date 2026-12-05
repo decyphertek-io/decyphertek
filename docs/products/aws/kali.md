@@ -79,6 +79,7 @@ cd /var/log/decyphertek/
 ls
 sudo cat security_report_DATE-HERE.log
 ```
+
 References:
 -----------
 * https://www.kali.org/ 
