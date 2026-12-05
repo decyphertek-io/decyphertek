@@ -102,7 +102,8 @@ sudo cat security_report_DATE-HERE.log
 
 Changelog:
 ---------
-* After 4/19/26: Credentials are now generated on first boot and stored in the adminotaur home directory - Username: adminotaur.
+* After 4/19/26: The username is adminotaur not admin. 
+* After 4/19/26: Credentials are store adminotaur home directory /home/adminotaur/opensearch-credentials.txt
 * Old images only - Password: (sudo cat /root/opensearch_admin_password.txt ) , Username: admin , dashboard at https://IP-OF-SERVER. The curl examples work the same - just use admin instead of adminotaur.
 
 References:
