@@ -17,7 +17,6 @@ Visit our [AWS Marketplace](https://aws.amazon.com/marketplace/seller-profile?id
 - [LibreChat](librechat.md)
 - [Misp](misp.md)
 - [Nextcloud](nextcloud.md)
-- [OpenCTI](opencti.md)
 - [Opensearch](opensearch.md)
 - [OpenVas](openvas.md)
 - [Uptime Kuma](uptime-kuma.md)
