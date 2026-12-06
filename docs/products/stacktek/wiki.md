@@ -8,7 +8,7 @@ StackTek is a self-hosted workspace platform you run on your own server. It laun
 
 - **Privacy:** See the [StackTek Privacy Policy](https://decyphertek.readthedocs.io/en/latest/products/stacktek/privacy/)
 - **Product page:** [decyphertek.io/products/stacktek](https://decyphertek.io/products/stacktek/)
-- **License:** PolyForm Noncommercial — free for personal use, tinkering, research, and education
+- **License:** [StackTek — Free Personal Use License](https://github.com/decyphertek-io/StackTek/blob/main/LICENSE) — free for personal, local, noncommercial use (study, tinkering, research, education); commercial use and cloud/hosted deployments reserved to Decyphertek LLC
 
 ## Features
 
