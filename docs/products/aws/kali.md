@@ -70,7 +70,6 @@ Security Features:
 * [OSSEC HIDS](https://www.ossec.net/docs/)
 * [UFW](https://ubuntu.com/server/docs/how-to/security/firewalls/)
 * [Rsyslog](https://www.rsyslog.com/doc/index.html)
-* [Nginx](https://nginx.org/en/docs/)
 * [Encrypted DNS](https://quad9.net/)
 * Automated Updates - Runs via crontab ( Will need to manually reboot periodically. )
 * Security Reports:
