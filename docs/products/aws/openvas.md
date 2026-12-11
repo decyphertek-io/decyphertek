@@ -23,6 +23,7 @@ OpenVAS GVM Login:
 sudo cat /home/adminotaur/password.txt 
 ```
 * Go to your browser - https://ip-of-server
+* Accept the self-signed certificate warning 
 * Login:
 ```
 username: admin 
@@ -36,8 +37,7 @@ OpenVas Basics:
 * Dashboard: Create a new Target > Configuration > Target > Select - Top Left: Paper W/plus > New Target > Enter IP  
   or Cidr range > Choose your options
 * Dashboard: Create a New Port List > Configuration > Port List > Select - Top Left: Paper W/ Star > New Port List 
-* Dashboard: Quick Scan > Scans > Tasks > Select - Top Left: Paper W/ Star  > New Task > Select Target > Set to once 
-  > Start 
+* Dashboard: Quick Scan > Scans > Tasks > Select - Top Left: Paper W/ Star  > New Task > Select Target > Set to once > Start 
 * Terminal - Update Password:
 ```
 sudo runuser -u _gvm -- gvmd --user=admin --new-password=PASSWORD
@@ -58,13 +58,13 @@ Troubleshooting:
 -----------------
 * Check to see if all services are running correctly. 
 ```
-sudo systemctl status gvmd gsad ospd-openvas redis-server postgresql nginx
+sudo systemctl status gvmd gsad ospd-openvas notus-scanner redis-server@openvas postgresql nginx
 ```
 * You can stop,start, and restart services if not working. 
 ```
-sudo systemctl stop gvmd gsad ospd-openvas redis-server postgresql nginx
-sudo systemctl start gvmd gsad ospd-openvas redis-server postgresql nginx
-sudo systemctl restart gvmd gsad ospd-openvas redis-server postgresql nginx
+sudo systemctl stop gvmd gsad ospd-openvas notus-scanner redis-server@openvas postgresql nginx 
+sudo systemctl start gvmd gsad ospd-openvas notus-scanner redis-server@openvas postgresql nginx 
+sudo systemctl restart gvmd gsad ospd-openvas notus-scanner redis-server@openvas postgresql nginx
 ```
 * If you get this error from the web browser login:
 ```
@@ -83,10 +83,13 @@ Please migrate to the current data model.
 Use a command like this: gvmd --migrate
 
 # Please run this command to fix it.
-sudo apt update && sudo apt upgrade -y 
+sudo apt update
+sudo apt-mark unhold gvm gvmd gsad notus-scanner openvas-scanner ospd-openvas
+sudo apt upgrade -y
 sudo systemctl stop gvmd gsad ospd-openvas
 sudo -u _gvm gvmd --migrate
 sudo systemctl start gvmd gsad ospd-openvas
+sudo apt-mark hold gvm gvmd gsad notus-scanner openvas-scanner ospd-openvas
 sudo greenbone-feed-sync --type all 
 ```
 * Optional: Update gvm feeds ( Takes a while ):
@@ -95,13 +98,14 @@ sudo greenbone-feed-sync --type all
 sudo greenbone-feed-sync --type all 
 ```
 
-Additonal Security Features:
-----------------------------
-* Crowdsec IPS - https://decyphertek.readthedocs.io/en/latest/technotes/Crowdsec/
-* UFW Host Firewall - https://decyphertek.readthedocs.io/en/latest/technotes/UFW/
-* Auditd Logging - https://decyphertek.readthedocs.io/en/latest/technotes/Auditd/
+Security Features:
+------------------
+* [Auditd](https://ubuntu.com/server/docs/how-to/security/auditd/)
+* [OSSEC HIDS](https://www.ossec.net/docs/)
+* [UFW](https://ubuntu.com/server/docs/how-to/security/firewalls/)
+* [Rsyslog](https://www.rsyslog.com/doc/index.html)
+* [Nginx](https://nginx.org/en/docs/)
 * Automated Updates - Update script upon first boot and daily.
-* Nginx - https://nginx.org/en/docs/
 * Daily Security Report: ( Scheduled via crontab )
 ```
 cd /var/log/decyphertek/
@@ -109,6 +113,11 @@ ls
 sudo cat security_report_DATE-HERE.log
 ```
 
+changelog:
+---------
+* After 4/30/26: Crowdsec is no longer available.
+* 12/10/26: GVM stack refresh ( gvmd 26.41.0 / gsad 27.2.0 / openvas 23.51.0 ) + PostgreSQL 18 + updater hardening.
+
 References:
 ------------
-* https://openvas.org/
+* [Openvas](https://greenbone.github.io/docs/latest/)
