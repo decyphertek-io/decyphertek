@@ -1,4 +1,4 @@
-Syslog-ng is a for of Rsyslog and provides a more modern approach, with more verbose documentation.
+Syslog-ng is a forked up version of Rsyslog and provides a more modern approach, with more verbose documentation.
 
 Install & Setup Instructions:
 -----------------------------
