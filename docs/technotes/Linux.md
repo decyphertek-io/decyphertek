@@ -1,7 +1,7 @@
 Linux-101
 =====
 
-Linux is an open source operating system. Learn how to navigate the terminal and do some basic tasks. 
+Linux is an open source operating system. Learn how to navigate the terminal and do some basic tasks. Agent > wiki > vectorDb > LLM . Tools.md , Skills.md . Vectored Memory . 
 
 Add user
 --------
