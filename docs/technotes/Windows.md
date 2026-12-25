@@ -73,8 +73,6 @@ Chocolately Recommened Packages
     > choco install libreoffice-fresh
     # Media Player
     > choco install vlc
-    # Music Player
-    > choco install spotube
 
 Firewall Install
 ----------------
