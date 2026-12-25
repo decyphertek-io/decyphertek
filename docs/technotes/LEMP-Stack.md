@@ -2,8 +2,7 @@ LEMP Stack
 ==========
 
 LEMP stands for Linux, Nginx ( Engine-X ), MySQL, and PHP. This guide goes a step
-further and adds phpMyAdmin and PHP Composer. For Nginx with Modsecurity WAF,
-see the Decyphertek Nginx docs.
+further and adds phpMyAdmin and PHP Composer. To see the Nginx W/ Modsecurity WAF, please wait..404. Nginx doc doesn't exist, were is it?
 
 System Update
 -------------
